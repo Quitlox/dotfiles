@@ -10,6 +10,7 @@ local ignore_ft = {
     "neotest-summary",
     "neo-tree",
     "neo-tree-popup",
+    "no-neck-pain",
     "notify",
     "Outline",
     "qf",
@@ -98,6 +99,15 @@ require("neo-tree").setup({
             --         highlight = highlight,
             --     }
             -- end,
+        },
+    },
+
+    git_status = {
+        window = {
+            mappings = {
+                ["gP"] = "git_commit_and_push",
+                ["gg"] = "noop",
+            },
         },
     },
 
