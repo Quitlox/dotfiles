@@ -16,6 +16,22 @@ require("neotest").setup({
             end,
         }),
         require("rustaceanvim.neotest"),
+        require("neotest-ctest").setup({
+            -- The default only accepts the "foo_test.cpp" naming scheme;
+            -- also accept the "test_foo.cpp" scheme, and headers holding
+            -- shared test suites (e.g. TEST_CASE_TEMPLATE_DEFINE in
+            -- "foo_tests.hpp", instantiated from multiple sources).
+            is_test_file = function(file_path)
+                local ext = vim.fn.fnamemodify(file_path, ":e")
+                if not vim.tbl_contains({ "cpp", "cc", "cxx", "hpp", "h" }, ext) then
+                    return false
+                end
+                local name = vim.fn.fnamemodify(file_path, ":t:r")
+                return vim.endswith(name, "_test")
+                    or vim.endswith(name, "_tests")
+                    or vim.startswith(name, "test_")
+            end,
+        }),
     },
     log_level = vim.log.levels.WARN,
     summary = {
