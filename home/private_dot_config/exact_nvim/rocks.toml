@@ -150,6 +150,8 @@
 
 # +- Config -------------------------------------------------+
 "schemastore.nvim" = { git = "b0o/SchemaStore.nvim", rev = "20d4e9970798123e6197acb1c85c4b1e897efd29" }
+# +- C++ ----------------------------------------------------+
+"neotest-ctest" = { git = "orjangj/neotest-ctest", rev = "v0.3.0" }
 # +- HTTP ---------------------------------------------------+
 "kulala.nvim" = { git = "mistweaverco/kulala.nvim", rev = "v6.11.1" }
 # +- LaTeX --------------------------------------------------+
