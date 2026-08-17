@@ -129,6 +129,31 @@ vim.cmd.colorscheme("everforest")
 -- vim.cmd.colorscheme("gruvbox")
 
 -- +---------------------------------------------------------+
+-- | Sidekick (Copilot CLI) background                       |
+-- +---------------------------------------------------------+
+
+-- Copilot CLI probes the terminal for its colours (OSC 10/11/4). Neovim's terminal
+-- emulator never answers, so Copilot falls back to a hardcoded Windows Campbell
+-- palette (bg #0c0c0c) and contrast-enforces its syntax ramps against *that*, which
+-- reads badly on everforest's #232a2e. Paint the Sidekick window #0c0c0c so Copilot's
+-- assumption holds and its own contrast enforcement does the right thing.
+--
+-- _plugins/edgy.lua drops `Normal:EdgyNormal` for this view so SidekickChat is the
+-- only Normal mapping and actually wins.
+local function fix_sidekick_bg()
+    -- sidekick sets its groups with `default = true`, which will not clobber an
+    -- explicit definition, so ordering against its own ColorScheme hook is safe.
+    vim.api.nvim_set_hl(0, "SidekickChat", { bg = "#0c0c0c", fg = "#cccccc" })
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("ColourFixes", { clear = true }),
+    callback = fix_sidekick_bg,
+})
+
+fix_sidekick_bg()
+
+-- +---------------------------------------------------------+
 -- | rachartier/tiny-devicons-auto-colors.nvim: Color       |
 -- | Devicons based on the colorscheme                       |
 -- +---------------------------------------------------------+
