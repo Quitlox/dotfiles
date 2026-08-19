@@ -29,6 +29,22 @@ vim.fn.sign_define("DiagnosticSignHint", { text = " ", texthl = "DiagnosticSi
 vim.keymap.set("n", "<leader>lf", "<cmd>Neotree position=left source=filesystem reveal=true<cr>", { noremap = true, silent = true, desc = "Locate File" })
 vim.keymap.set("n", "<leader>oe", "<cmd>Neotree position=left source=filesystem reveal=false toggle=true<cr>", { noremap = true, silent = true, desc = "Open Explorer" })
 
+--+- Components ---------------------------------------------+
+-- Do NOT use `default_component_configs.container.left_padding` for the gap
+-- after the icon. neo-tree's merge_content() folds that padding into
+-- `left_width` and then passes it to truncate_layer_keep_left() as the "already
+-- covered by a higher-zindex layer" skip count, so every name too long for the
+-- window silently loses its first character(s): test_foo.cpp -> est_foo.cpp.
+-- Widening the icon buys the same column without going through that path.
+local common_components = require("neo-tree.sources.common.components")
+local extra_components = {
+    icon = function(config, node, state)
+        local icon = common_components.icon(config, node, state)
+        icon.text = icon.text .. " " -- extra padding after the icon
+        return icon
+    end,
+}
+
 --+- Setup --------------------------------------------------+
 local events = require("neo-tree.events")
 require("neo-tree").setup({
@@ -57,12 +73,6 @@ require("neo-tree").setup({
         },
     },
 
-    default_component_configs = {
-        container = {
-            left_padding = 1, -- Padding after icon
-        },
-    },
-
     window = {
         mappings = {
             ["<cr>"] = { "open", silent = true, noremap = true },
@@ -82,7 +92,7 @@ require("neo-tree").setup({
             hide_dotfiles = false,
             hide_gitignored = true,
         },
-        components = {
+        components = vim.tbl_extend("force", extra_components, {
             -- name = function(config, node, state)
             --     local highlight = config.highlight or highlights.FILE_NAME
             --     if node.type == "directory" then highlight = highlights.DIRECTORY_NAME end
@@ -99,7 +109,15 @@ require("neo-tree").setup({
             --         highlight = highlight,
             --     }
             -- end,
-        },
+        }),
+    },
+
+    buffers = {
+        components = extra_components,
+    },
+
+    git_status = {
+        components = extra_components,
     },
 
     git_status = {
