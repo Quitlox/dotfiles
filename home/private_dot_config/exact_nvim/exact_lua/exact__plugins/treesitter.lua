@@ -62,8 +62,10 @@ local group = vim.api.nvim_create_augroup("TreesitterSetup", { clear = true })
 local ignore_filetypes = {
     "aerial",
     "blink",
+    "^c$", -- cindent handles comment-block indentation better than treesitter's indent module
     "cmd",
     "checkhealth",
+    "^cpp$", -- see "^c$" above
     "dialog",
     "fidget",
     "gitlab",
@@ -75,10 +77,11 @@ local ignore_filetypes = {
     "oil",
     "pager",
     "Overseer",
+    "qf",
     "sidekick",
     "snacks_",
     "tex", -- VimTeX provides its own indentexpr
-    "qf",
+    "venv-selector-log",
 }
 
 vim.api.nvim_create_autocmd("FileType", {
