@@ -118,7 +118,7 @@ local function on_attach(bufnr)
     map("n", "<leader>h]", next_file, { desc = "Next File" })
     map("n", "<leader>h[", prev_file, { desc = "Prev File" })
     map("n", "<leader>hS", function() gs.stage_hunk({ vim.fn.line("."), vim.fn.line(".") }, {}, gs.refresh) end, { desc = "Stage Line" })
-    map("n", "<leader>hR", function() gs.reset_hunk({ vim.fn.line("."), vim.fn.line(".") }, {}, gs.refresh) end, { desc = "Reset Line" })
+    map("n", "<leader>hR", function() gs.reset_buffer() end, { desc = "Reset Buffer" })
     -- stylua: ignore end
 
     -- Whickey
