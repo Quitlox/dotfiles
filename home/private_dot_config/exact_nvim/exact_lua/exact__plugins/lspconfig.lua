@@ -62,6 +62,34 @@ Snacks.toggle
     })
     :map("<leader>Tl")
 
+--+- LSP: Toggle Harper -------------------------------------+
+-- Stopping a client does not clear the diagnostics it already published, so
+-- drop Harper's namespaces explicitly. Names are `nvim.lsp.harper_ls.<id>`
+-- (push) and `nvim.lsp.harper_ls.<id>.<pull_id>` (pull); matching by prefix
+-- also clears namespaces left behind by earlier, already-stopped clients.
+local function reset_harper_diagnostics()
+    for ns, info in pairs(vim.diagnostic.get_namespaces()) do
+        if info.name:match("^nvim%.lsp%.harper_ls%.") then
+            vim.diagnostic.reset(ns)
+        end
+    end
+end
+
+Snacks.toggle
+    .new({
+        name = "Harper",
+        get = function()
+            return vim.lsp.is_enabled("harper_ls")
+        end,
+        set = function(state)
+            vim.lsp.enable("harper_ls", state)
+            if not state then
+                reset_harper_diagnostics()
+            end
+        end,
+    })
+    :map("yos")
+
 --+- LSP: Configure -----------------------------------------+
 vim.lsp.config("hyprls", { root_marker = { "hyprland.conf" } })
 vim.lsp.config("tombi", { filetypes = { "toml.python" } })
