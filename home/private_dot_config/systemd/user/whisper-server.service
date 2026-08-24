@@ -1,13 +1,20 @@
-# Requires `whisper-cpp` to be installed
+# Requires `whisper-cpp` plus the ggml backend packages: `ggml-hip` (ROCm/GPU),
+# `ggml-vulkan` (fallback GPU) and `ggml-cpu`. Since ggml 0.20 the backends ship
+# as separate packages; with none of them installed whisper-server aborts at
+# startup with `GGML_ASSERT(device) failed` (zero registered devices).
 
 [Unit]
-Description=whisper.cpp server (Vulkan/GPU) for OpenWhispr remote transcription
+Description=whisper.cpp server (ROCm/HIP GPU) for OpenWhispr remote transcription
 Documentation=https://github.com/ggml-org/whisper.cpp
 After=graphical-session.target
 
 [Service]
 Type=simple
-# GPU (Vulkan) is used automatically; pass -ng/--no-gpu to force CPU.
+# ggml dlopens every backend in /usr/lib/ggml and registers ROCm before Vulkan,
+# so --device 0 is the ROCm0 (HIP) device on this box: an RX 9070 XT, which
+# ROCm 7.x supports natively as gfx1201 (no HSA_OVERRIDE_GFX_VERSION needed).
+# Uninstalling ggml-hip makes device 0 fall back to Vulkan0 on its own.
+# Pass -ng/--no-gpu to force CPU.
 # --inference-path serves whisper.cpp's inference handler at OpenWhispr's
 # OpenAI-dialect path ({base}/audio/transcriptions), so the self-hosted STT
 # setting can point straight at http://127.0.0.1:8910.
@@ -16,6 +23,7 @@ ExecStart=/usr/bin/whisper-server \
     --host 127.0.0.1 \
     --port 8910 \
     --inference-path /audio/transcriptions \
+    --device 0 \
     --threads 6 \
     --convert
 Restart=on-failure
