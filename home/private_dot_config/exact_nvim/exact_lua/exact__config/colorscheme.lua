@@ -13,6 +13,13 @@ require("everforest").setup({
     on_highlights = function(hl, palette)
         hl.EdgyNormal = { bg = palette.bg_dim, fg = palette.fg }
         hl.EdgyNormalNC = { bg = palette.bg_dim, fg = palette.fg }
+
+        -- Everforest paints Conceal with bg5 (#56635f), a *background* shade -- sensible
+        -- for indent-guide-style conceal, useless for TeX. Legacy syntax conceal always
+        -- draws its cchar with hl-Conceal (:h conceallevel), so VimTeX's math symbols
+        -- inherit it and vanish. Use the scheme's math accent instead; blue is what
+        -- everforest already gives @markup.math.
+        hl.Conceal = { fg = palette.blue }
     end,
 })
 
