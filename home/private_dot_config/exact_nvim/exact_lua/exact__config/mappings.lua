@@ -101,6 +101,22 @@ vim.keymap.set({ "n", "v" }, "<C-h>", "<C-w>h")
 vim.keymap.set({ "n", "v" }, "<C-j>", "<C-w>j")
 vim.keymap.set({ "n", "v" }, "<C-k>", "<C-w>k")
 vim.keymap.set({ "n", "v" }, "<C-l>", "<C-w>l")
+-- Terminal window navigation, only for plain ':term' buffers.
+-- Plugin terminals (snacks, sidekick, ...) set their own filetype and are skipped.
+vim.api.nvim_create_autocmd("TermOpen", {
+    group = vim.api.nvim_create_augroup("MyTermNavigation", { clear = true }),
+    callback = function(args)
+        vim.schedule(function()
+            if not vim.api.nvim_buf_is_valid(args.buf) or vim.bo[args.buf].filetype ~= "" then
+                return
+            end
+            vim.keymap.set("t", "<C-h>", "<cmd>wincmd h<cr>", { buffer = args.buf })
+            vim.keymap.set("t", "<C-j>", "<cmd>wincmd j<cr>", { buffer = args.buf })
+            vim.keymap.set("t", "<C-k>", "<cmd>wincmd k<cr>", { buffer = args.buf })
+            vim.keymap.set("t", "<C-l>", "<cmd>wincmd l<cr>", { buffer = args.buf })
+        end)
+    end,
+})
 
 -- Close the window if it is not the current window and
 -- the filetype is not equals to 'NvimTree'
