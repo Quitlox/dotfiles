@@ -7,7 +7,7 @@ Snacks.toggle.indent():map("yoi")
 Snacks.toggle.inlay_hints():map("yoh")
 Snacks.toggle.treesitter():map("yot")
 Snacks.toggle.zen():map("yoz")
-Snacks.toggle.zoom():map("yom")
+Snacks.toggle.zoom():map("yoZ")
 
 Snacks.toggle.option("relativenumber"):map("yor")
 Snacks.toggle.option("wrap"):map("yow")
