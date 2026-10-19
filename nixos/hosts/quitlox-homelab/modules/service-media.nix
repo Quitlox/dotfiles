@@ -239,6 +239,7 @@ in
   #     - Settings > Download Clients: Add Download Client > qBittorrent
   #         - Host = "127.0.0.1"
   #         - Port = "2111"
+  #         - Remove Completed = "true" (remove torrent once qBittorrent stops it at its seed limit)
 
   services.radarr.enable = true;
   services.radarr.openFirewall = true;
@@ -274,6 +275,7 @@ in
   #     - Settings > Download Clients: Add Download Client > qBittorrent
   #         - Host = "127.0.0.1"
   #         - Port = "2111"
+  #         - Remove Completed = "true" (remove torrent once qBittorrent stops it at its seed limit)
 
   services.sonarr.enable = true;
   services.sonarr.openFirewall = true;
@@ -480,6 +482,9 @@ in
   ##############################################################################
   ### qBittorrent                                                            ###
   ##############################################################################
+  # TODO: Add qbit-manage (services.qbit-manage, needs nixpkgs >= 2026-09-02) to
+  #   remove orphaned torrents: tagNoHardLinks + shareLimits (noHL, cleanup).
+  #   Radarr/Sonarr "Remove Completed" misses torrents deleted before their seed limit.
 
   networking.firewall.allowedUDPPorts = [ config.services.qbittorrent.torrentingPort ];
   services.qbittorrent.enable = true;
