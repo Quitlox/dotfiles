@@ -48,10 +48,8 @@ setopt auto_menu 		# Show completion menu on successive tab presses
 #zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.cache/zsh
-# Case insensitive tab completion
-#zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-# [alt] first case insensitive, then complete partial words
-zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
+# Prefer exact matches, then ignore case for prefix, partial-word, and substring completion
+zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'm:{a-zA-Z}={A-Za-z} r:|[._-]=* r:|=*' 'm:{a-zA-Z}={A-Za-z} l:|=* r:|=*'
 # Automatically find new executables in path
 zstyle ':completion:*' rehash true
 # Set order of different completion types
