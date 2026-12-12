@@ -8,14 +8,14 @@ reload_eww_bar() {
 handle() {
     case $1 in 
         monitoradded*)
-            hyprctl dispatch moveworkspacetomonitor "2 1"
-            hyprctl dispatch moveworkspacetomonitor "3 1"
-            hyprctl dispatch moveworkspacetomonitor "4 1"
-            hyprctl dispatch moveworkspacetomonitor "5 1"
-            hyprctl dispatch moveworkspacetomonitor "6 1"
-            hyprctl dispatch moveworkspacetomonitor "7 1"
-            hyprctl dispatch moveworkspacetomonitor "8 1"
-            hyprctl dispatch moveworkspacetomonitor "9 1"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 2, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 3, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 4, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 5, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 6, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 7, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 8, monitor = 1 })"
+            hyprctl dispatch "hl.dsp.workspace.move({ workspace = 9, monitor = 1 })"
             
             # Reload eww bar when a monitor is added
             reload_eww_bar
@@ -24,7 +24,7 @@ handle() {
             # Check if only one monitor remains and it's disabled
             # If so, re-enable the built-in monitor (eDP-1)
             if [ "$(hyprctl monitors | grep -c "Monitor")" -eq 0 ]; then
-                hyprctl keyword monitor eDP-1,preferred,auto,1
+                hyprctl eval 'hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })'
             fi
             
             # Reload eww bar when a monitor is removed

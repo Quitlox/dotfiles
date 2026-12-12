@@ -21,7 +21,7 @@ if [ "$destination_workspace" -eq "$current_workspace" ] && [ -s $history_file ]
 fi
 
 # Perform the move operation
-hyprctl dispatch "movetoworkspace $destination_workspace"
+hyprctl dispatch "hl.dsp.window.move({ workspace = $destination_workspace })"
 
 # Update history if moving to a different workspace than the current one
 if [ "$destination_workspace" -ne "$current_workspace" ]; then
