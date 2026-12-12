@@ -47,6 +47,8 @@
   # ----- System -----
   # Use the systemd-boot EFI boot loader
   boot.loader.systemd-boot.enable = true;
+  # Each kernel + initrd takes ~57 MB and /boot is only 487 MB.
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Performance (/tmp in RAM)
