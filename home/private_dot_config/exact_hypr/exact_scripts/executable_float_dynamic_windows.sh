@@ -1,8 +1,8 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 handle() {
     case $1 in
-    windowtitle*)
+    windowtitle\>\>*)
         # Extract the window ID from the line
         window_id=${1#*>>}
 
@@ -15,16 +15,21 @@ handle() {
         # Check if the title matches the characteristics of the Bitwarden popup window
         if [[ "$window_title" == *"(Bitwarden - Free Password Manager) - Bitwarden"* ]]; then
 
-            # echo $window_id, $window_title
-            # hyprctl dispatch togglefloating address:0x$window_id
-            # hyprctl dispatch resizewindowpixel exact 20% 40%,address:0x$window_id
-            # hyprctl dispatch movewindowpixel exact 40% 30%,address:0x$window_id
+            window="address:0x$window_id"
+            monitor_id=$(echo "$window_info" | jq '.monitor')
 
-            hyprctl --batch "dispatch togglefloating address:0x$window_id ; dispatch resizewindowpixel exact 20% 40%,address:0x$window_id ; dispatch movewindowpixel exact 40% 30%,address:0x$window_id"
+            # Size 20% x 40% at 40% x 30% of the window's monitor, in logical pixels
+            read -r x y w h <<< "$(hyprctl monitors -j | jq -r --argjson id "$monitor_id" '
+                .[] | select(.id == $id) | (.width / .scale) as $mw | (.height / .scale) as $mh
+                | [.x + $mw * 0.4, .y + $mh * 0.3, $mw * 0.2, $mh * 0.4] | map(round) | join(" ")')"
+
+            hyprctl dispatch "hl.dsp.window.float({ window = \"$window\", action = \"enable\" })"
+            hyprctl dispatch "hl.dsp.window.resize({ window = \"$window\", x = $w, y = $h })"
+            hyprctl dispatch "hl.dsp.window.move({ window = \"$window\", x = $x, y = $y })"
         fi
         ;;
     esac
 }
 
 # Listen to the Hyprland socket for events and process each line with the handle function
-socat -U - UNIX-CONNECT:/tmp/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock | while read -r line; do handle "$line"; done
+socat -U - "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" | while read -r line; do handle "$line"; done

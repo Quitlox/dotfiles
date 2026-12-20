@@ -97,7 +97,7 @@
                 (label :text {app.title}
                        :limit-width 20
                        :class "workspace-app-title"))))
-          (eventbox :onclick "hyprctl dispatch workspace ${workspace.id}"
+          (eventbox :onclick "hyprctl dispatch 'hl.dsp.focus({ workspace = ${workspace.id} })'"
             (box :class "workspace-entry ${workspace.id == current_workspace ? "workspace-current" : ""} ${workspace.windows > 0 ? "workspace-occupied" : "workspace-empty"}"
               (label :text "${substring(var-workspace-icons, workspace.id - 1, 1)}"))))))))
 
