@@ -64,7 +64,7 @@
 "blink-ripgrep.nvim" = { git = "mikavilpas/blink-ripgrep.nvim", rev = "v2.2.6" }
 "blink-cmp-conventional-commits" = { git = "disrupted/blink-cmp-conventional-commits", rev = "28f46593ef5e03ba7525bdf6075be0c56c6ceb55" }
 "blink-cmp-env" = { git = "bydlw98/blink-cmp-env", rev = "99af62c1f9aa46005e8f50ad4ccee581946546ca" }
-"blink-cmp-git" = { git = "kaiser-yang/blink-cmp-git", rev = "v3.0.0" }
+"blink-cmp-git" = { git = "kaiser-yang/blink-cmp-git", rev = "4f1f129262d6e54f1ededce056b59b54c096f81c" }
 "cmp-bufname" = { git = "rasulomaroff/cmp-bufname", rev = "e6ea451b13ff0942232bad19ea6f2bd8929aa86c" }
 "cmp-dap" = { git = "rcarriga/cmp-dap", rev = "ea92773e84c0ad3288c3bc5e452ac91559669087" }
 "cmp-vimtex" = { git = "micangl/cmp-vimtex", rev = "c09ca05bfa0641754516f13294d73d3799a02fc8" }
