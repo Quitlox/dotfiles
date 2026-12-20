@@ -12,7 +12,7 @@ history_file="/tmp/workspace_history"
 touch $history_file
 
 destination_workspace=$1
-current_workspace=$(hyprctl activeworkspace | awk -F\  '{print $3; exit}')
+current_workspace=$(hyprctl activeworkspace -j | jq -r '.id')
 
 # Determine the actual workspace to move to
 if [ "$destination_workspace" -eq "$current_workspace" ] && [ -s $history_file ]; then

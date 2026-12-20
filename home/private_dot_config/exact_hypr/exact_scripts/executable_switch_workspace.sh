@@ -12,7 +12,7 @@ history_file="/tmp/workspace_history"
 touch $history_file
 
 selected_workspace=$1
-curr_workspace=$(hyprctl activeworkspace | awk -F\  '{print $3; exit}')
+curr_workspace=$(hyprctl activeworkspace -j | jq -r '.id')
 
 # Only update if the current workspace changes
 if [ "$selected_workspace" -ne "$curr_workspace" ]; then
