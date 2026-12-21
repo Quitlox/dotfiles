@@ -2,11 +2,13 @@
 -- | mfussenegger/nvim-lint: Linting                         |
 -- +---------------------------------------------------------+
 
-require("lint").linters.clippy.ignore_exitcode = true -- Clippy throws 101 if the code doesn't fully compile.
 require("lint").linters_by_ft = {
     -- Major Languages
     python = { "pylint", "mypy", "codespell" },
-    rust = { "clippy", "codespell" },
+    -- No "clippy": rust-analyzer already runs clippy on save (rustaceanvim `enable_clippy`). nvim-lint never reads the
+    -- stderr of stdout-parsed linters, so a `cargo clippy` that needs to build prints enough "Compiling ..." lines to fill
+    -- the pipe, blocks forever while holding the build-dir lock, and makes every later cargo invocation wait on it.
+    rust = { "codespell" },
     cpp = { "clangtidy" },
 
     -- Web Development
