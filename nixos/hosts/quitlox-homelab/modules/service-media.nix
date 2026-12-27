@@ -554,6 +554,12 @@ in
     };
   };
 
+  # Remove a stale instance lock before starting. After an unclean shutdown
+  # (power loss) the lock file may survive.
+  systemd.services.qbittorrent.serviceConfig.ExecStartPre = [
+    "${pkgs.coreutils}/bin/rm -f ${config.services.qbittorrent.profileDir}/qBittorrent/config/lockfile"
+  ];
+
   # Expose through traefik
   quitlox.traefik.expose-internal = {
     qbittorrent.port = 2111;
