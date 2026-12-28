@@ -37,7 +37,7 @@
 "vim-illuminate" = { git = "rrethy/vim-illuminate", rev = "0d1e93684da00ab7c057410fecfc24f434698898" }
 
 # +- Vim Motions --------------------------------------------+
-"flash.nvim" = "2.1.0"
+"flash.nvim" = { git = "folke/flash.nvim", rev = "7eff7f8873f87472944d78d0e655920efdc83933" }
 "mini.align" = "0.17.0"
 "mini.ai" = "0.17.0"
 "mini.extra" = "0.17.0"  # only used for mini.ai text object
