@@ -218,6 +218,16 @@ require("neo-tree").setup({
     },
 })
 
+--+- Integration: Gitsigns ----------------------------------+
+-- Neo-tree refreshes git status on fugitive's `FugitiveChanged`, but not when
+-- gitsigns (un)stages hunks.
+vim.api.nvim_create_autocmd("User", {
+    pattern = "GitSignsChanged",
+    callback = function()
+        events.fire_event(events.GIT_EVENT)
+    end,
+})
+
 -- +---------------------------------------------------------+
 -- | s1n7ax/nvim-window-picker                               |
 -- +---------------------------------------------------------+
