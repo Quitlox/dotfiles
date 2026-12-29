@@ -1,6 +1,10 @@
 gui:
   scrollHeight: 8
 
+git:
+  diffRenderers:
+    - command: delta --paging=never
+
 {{- if .chezmoi.kernel }}
 {{- if contains "microsoft" (lower .chezmoi.kernel.osrelease) }}
 
