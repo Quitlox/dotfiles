@@ -37,7 +37,7 @@ export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 # Used by TNO Projects
 export CI_JOB_TOKEN={{ (rbwFields "ci.tno.nl").ACCESS_TOKEN_PIP.value | quote }}
 # Used by Neovim octo.nvim plugin
-export GITHUB_TOKEN={{ (rbwFields "github.com").GITHUB_TOKEN_NEOVIM.value | quote }}
+# export GITHUB_TOKEN={{ (rbwFields "github.com").GITHUB_TOKEN_NEOVIM.value | quote }}
 
 ########################################
 ### XDG_BASE_DIR: fucking conform
