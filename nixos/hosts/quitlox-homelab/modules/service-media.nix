@@ -342,7 +342,7 @@ in
   services.bazarr.enable = true;
   services.bazarr.group = "media";
   services.bazarr.openFirewall = true;
-  services.bazarr.listenPort = 2107;
+  services.bazarr.settings.general.port = 2107;
 
   # Bazarr API Key
   systemd.services.bazarr.serviceConfig.EnvironmentFile = [ config.sops.templates."bazarr.env".path ];
