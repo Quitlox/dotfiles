@@ -27,9 +27,12 @@ require("nvim-ts-autotag").setup({
         },
         ["markdown"] = {
             enable_close = false,
+            -- The `/` mapping inserts via the API, which bypasses LuaSnip autosnippets (auto-fraction)
+            enable_close_on_slash = false,
         },
         ["tex"] = {
             enable_close = false,
+            enable_close_on_slash = false,
         },
     },
 })

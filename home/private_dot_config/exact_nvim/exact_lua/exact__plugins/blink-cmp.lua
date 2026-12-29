@@ -30,6 +30,17 @@ require("blink-cmp").setup({
     end,
     keymap = {
         ["<Tab>"] = {
+            -- Expand (non-auto) LaTeX Suite snippets, e.g. `\sum` + <Tab>
+            function(cmp)
+                if not vim.tbl_contains({ "markdown", "tex" }, vim.bo.filetype) or not require("luasnip").expandable() then
+                    return
+                end
+                cmp.hide()
+                vim.schedule(function()
+                    require("luasnip").expand()
+                end)
+                return true
+            end,
             "snippet_forward",
             require("sidekick").nes_jump_or_apply,
             "select_next",

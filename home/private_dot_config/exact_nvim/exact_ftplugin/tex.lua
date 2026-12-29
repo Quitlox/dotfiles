@@ -1,7 +1,5 @@
 -- +- Integration: Luasnip -----------------------------------+
-require("luasnip").setup({
-    enable_autosnippets = true,
-})
+-- NOTE: Configured globally in `_plugins/luasnip.lua`
 
 -- +- Integration: Which-key.nvim ----------------------------+
 require("which-key").add({
@@ -27,7 +25,6 @@ require("which-key").add({
     { "<localleader>lv", desc = "View" },
     { "<localleader>lX", desc = "Reload state" },
     { "<localleader>lx", desc = "Reload" },
-
 })
 
 -- Override gO to use vimtex's ToC instead of aerial (no working backend for LaTeX)
