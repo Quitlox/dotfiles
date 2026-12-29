@@ -5,8 +5,31 @@
 local presets = require("markview.presets")
 local filetypes = { "markdown", "codecompanion" }
 
+-- markview's default callbacks set `vim.wo[win].conceallevel = 3` (and `concealcursor`).
+-- Like `:set`, that also overwrites the *global* value, so every window opened afterwards
+-- inherits conceallevel=3 -- which hides VimTeX's conceal chars (≤, ∈, ...) completely in
+-- .tex buffers. Run the defaults against a `vim.wo` proxy that writes `:setlocal` instead.
+local vim_wo = vim.wo
+local local_wo = setmetatable({}, {
+    __index = function(_, win)
+        return vim_wo[win][0]
+    end,
+})
+local callbacks = {}
+for name, fn in pairs(require("markview.spec").default.preview.callbacks) do
+    callbacks[name] = function(...)
+        vim.wo = local_wo
+        local ok, err = pcall(fn, ...)
+        vim.wo = vim_wo
+        if not ok then
+            error(err)
+        end
+    end
+end
+
 require("markview").setup({
     preview = {
+        callbacks = callbacks,
         filetypes = filetypes,
         icon_provider = "mini",
 
