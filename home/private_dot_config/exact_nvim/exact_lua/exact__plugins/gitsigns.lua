@@ -172,6 +172,17 @@ require("gitsigns").setup({
     end,
 })
 
+--+- Redraw -------------------------------------------------+
+-- Blocking key prompts, such as the which-key hydra loop, do not redraw while
+-- waiting for input, so signs updated by async actions (e.g. staging) would
+-- only show after the next keypress.
+vim.api.nvim_create_autocmd("User", {
+    pattern = "GitSignsUpdate",
+    callback = function()
+        vim.cmd.redraw()
+    end,
+})
+
 --+- Integration: Scrollbar ---------------------------------+
 local success, mod = pcall(require, "scrollbar.handlers.gitsigns")
 if success then
