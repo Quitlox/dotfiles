@@ -60,6 +60,12 @@ require("neo-tree").setup({
         --     end,
         -- },
         {
+            event = events.VIM_DIR_CHANGED,
+            handler = function()
+                require("neo-tree.sources.manager").dir_changed("git_status")
+            end,
+        },
+        {
             event = events.FILE_MOVED,
             handler = function(data)
                 Snacks.rename.on_rename_file(data.source, data.destination)
