@@ -554,6 +554,10 @@ in
     };
   };
 
+  # Downloads must be group-writable: with fs.protected_hardlinks=1, Sonarr and
+  # Radarr (group "media") may only hardlink files they can read and write.
+  systemd.services.qbittorrent.serviceConfig.UMask = "0002";
+
   # Remove a stale instance lock before starting. After an unclean shutdown
   # (power loss) the lock file may survive.
   systemd.services.qbittorrent.serviceConfig.ExecStartPre = [

@@ -85,15 +85,22 @@
   # - https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Workload%20Tuning.html#adaptive-replacement-cache
   #
   # Value is in bytes; 4 * 1024^3 = 4294967296.
-  boot.kernelParams = [ "zfs.zfs_arc_max=4294967296" ];
+  #
+  # Block cloning is disabled: a cross-dataset "copy" of a large file becomes a
+  # clone, and committing the clone table on spinning disks stalled the pool
+  # for hours (data loss on 25 and 27 Dec 2026). Imports must be hardlinks.
+  boot.kernelParams = [
+    "zfs.zfs_arc_max=4294967296"
+    "zfs.zfs_bclone_enabled=0"
+  ];
 
   # `sudo zpool create -o ashift=12 -O xattr=sa -O compression=lz4 -O atime=off -O mountpoint=none tank mirror "$D1" "$D2"`
   # `sudo zfs set canmount=off tank`
-  # `sudo zfs create -o mountpoint=/srv/media tank/media`
-  # `sudo zfs create -o mountpoint=/srv/media/movies -o recordsize=1M tank/media/movies`
-  # `sudo zfs create -o mountpoint=/srv/media/tvshows -o recordsize=1M tank/media/tvshows`
-  # `sudo zfs create -o mountpoint=/srv/media/anime -o recordsize=1M tank/media/anime`
-  # `sudo zfs create -o mountpoint=/srv/media/torrents -o recordsize=16K tank/media/torrents`
+  # `sudo zfs create -o mountpoint=/srv/media -o recordsize=1M tank/media`
+  #
+  # One dataset on purpose: movies/, tvshows/, anime/ and torrents/ are plain
+  # directories (created by tmpfiles in service-media.nix), because hardlinks
+  # cannot cross dataset boundaries.
 
   # ----- SSL -----
   # Automated SSL certificate process for Hetzner managed domains.
