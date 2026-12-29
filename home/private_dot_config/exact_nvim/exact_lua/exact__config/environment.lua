@@ -5,8 +5,9 @@ end
 
 --+- Env: Neovide -------------------------------------------+
 if vim.fn.exists("g:neovide") == 1 then
-    -- vim.o.guifont = "Iosevka,Symbols Nerd Font:h11" -> Original love
-    vim.o.guifont = "VictorMono Nerd Font,Symbols Nerd Font:h10" -- -> italics are a bit too much (caligraphy)
+    vim.o.guifont = "Iosevka Nerd Font,Symbols Nerd Font:h11" -- -> Original love
+    -- Iosevka fallback: VictorMono lacks glyphs VimTeX conceals to (e.g. ᵢ ⱼ ℕ); Windows' fallback renders them small and offset
+    -- vim.o.guifont = "VictorMono Nerd Font,Iosevka Nerd Font,Symbols Nerd Font:h10" -- -> italics are a bit too much (caligraphy)
     -- vim.o.guifont = "Mononoki Nerd Font,Symbols Nerd Font:h12"
     -- vim.o.guifont = "Fantasque Sans Mono,Symbols Nerd Font:h11" -> curvy typewriter
     -- vim.o.guifont = "Hack,Symbols Nerd Font:h11" -> Slightly cooler version of Fira Code?
