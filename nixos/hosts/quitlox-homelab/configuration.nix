@@ -92,6 +92,9 @@
   boot.kernelParams = [
     "zfs.zfs_arc_max=4294967296"
     "zfs.zfs_bclone_enabled=0"
+    # Temporary: cap blocks freed per transaction while the old datasets'
+    # cloned blocks are released. Remove once `zpool get freeing tank` is 0.
+    "zfs.zfs_async_block_max_blocks=2000"
   ];
 
   # `sudo zpool create -o ashift=12 -O xattr=sa -O compression=lz4 -O atime=off -O mountpoint=none tank mirror "$D1" "$D2"`
